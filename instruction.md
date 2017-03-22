@@ -40,6 +40,10 @@ setwdで作業フォルダを移動し、フォルダ内のファイル名一覧
       }
     }
 
+2分岐まではifelse文(三項演算子）を使って記載する。
+
+    ce$CEDECOD <- ifelse(dataset$再発の有無 == "再発", "RELAPSE", NA)
+
 保存する際に行番号は付与せず(row.names = F),NAは空文字""に変換。
 
     setwd("./output/SDTM")
