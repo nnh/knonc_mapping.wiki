@@ -16,11 +16,11 @@ setwdで作業フォルダを移動し、フォルダ内のファイル名一覧
 
     setwd("../..")
 
-空行があったので削除。is.na()はその値がNAかどうかを真偽で返す
+空行があったので削除。is.na()はその値がNAかどうかを真偽で返す。dataframe[a,b]は「行に対してa」と「列に対してb」という条件を満たすdataframeの要素を意味する。今は検体IDが存在する行だけを選びたいのでbに関しては無記載、但しbの直前の","は必要。
 
     dataset <- rawdata[!is.na(rawdata$検体ID), ]
 
-行数分のdata frame(Excelのシートのようなもの)を作成。rep(a,b)はaをb回繰り返したものという意味。nrow(c)はcの行数
+行数分のdata frame(Excelのシートのようなもの)を作成。rep(a,b)はaをb回繰り返したものという意味。nrow(c)はcの行数。
 
     dm <- data.frame(STUDYID = rep(kStudyId, nrow(dataset)))
 
