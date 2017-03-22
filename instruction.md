@@ -1,35 +1,34 @@
-試験名を入れます。定数(Constant)はCoding Styleに従い"k"を先頭に付けてCamelCaseで表記し、ファイルの先頭に記載
+試験名を入れる。定数(Constant)は[Coding Style](http://www13.atpages.jp/t6s5/docs/r-style-guide-j.html)に従い"k"を先頭に付けてCamelCaseで表記し、ファイルの先頭に記載
 
     kStudyId <- "JALSG-AML201"
 
-setwdで作業フォルダを移動し、フォルダ内のファイル名一覧をfilenamesに入れます
+setwdで作業フォルダを移動し、フォルダ内のファイル名一覧をfilenamesに入れる
 
     setwd(kStudyId)
     setwd("./input/rawdata")
     filenames <- list.files()
 
-空文字""をNAに変換しながら、CP932=Shift-JISで読み込みます
+空文字""をNAに変換しながら、CP932=Shift-JISで読み込む
 
     rawdata <- read.csv(filenames[1], as.is = T, na.strings = c(""), fileEncoding = "CP932")
 
-作業フォルダはプロジェクトディレクトリーに戻しておきます
+作業フォルダはプロジェクトディレクトリーに戻す
 
     setwd("../..")
 
-空行があったので削除します。is.na()はその値がNAかどうかを真偽で返します
+空行があったので削除。is.na()はその値がNAかどうかを真偽で返す
 
     dataset <- rawdata[!is.na(rawdata$検体ID), ]
 
-レコード行数分のdata frameを作成します。
+行数分のdata frame(Excelのシートのようなもの)を作成。rep(a,b)はaをb回繰り返したものという意味。nrow(c)はcの行数
 
     dm <- data.frame(STUDYID = rep(kStudyId, nrow(dataset)))
 
-[WIP]
-文字列結合はpasteで行います。
+文字列結合はpasteで行う。
 
     dm$USUBJID <- paste(kStudyId, dataset$検体ID, sep = "-")
 
-3つ以上の分岐はif文をforで行数分(nrow)ループします。
+3つ以上の分岐はif文をforで行数分(nrow)ループ。
 
     for (i in 1:nrow(dataset)) {
         if (is.na(dataset$寛解導入療法[i])) {
@@ -41,7 +40,7 @@ setwdで作業フォルダを移動し、フォルダ内のファイル名一覧
         }
     }
 
-保存する際に行番号は付与せず(row.names = F),NAは空文字""に変換します。
+保存する際に行番号は付与せず(row.names = F),NAは空文字""に変換。
 
     setwd("./output/SDTM")
     write.csv(dm, "DM.csv", row.names = F, na = "")
