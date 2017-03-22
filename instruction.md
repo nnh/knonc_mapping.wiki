@@ -31,13 +31,13 @@ setwdで作業フォルダを移動し、フォルダ内のファイル名一覧
 3つ以上の分岐はif文をforで行数分(nrow)ループ。
 
     for (i in 1:nrow(dataset)) {
-        if (is.na(dataset$寛解導入療法[i])) {
+      if (is.na(dataset$寛解導入療法[i])) {
         dm$ARMCD[i] <- "SCRNFAIL"
-        } else if (is.na(dataset$地固め療法群[i])) {
+      } else if (is.na(dataset$地固め療法群[i])) {
         dm$ARMCD[i] <- "INDFAIL"
-        } else {
+      } else {
         dm$ARMCD[i] <- paste(substr(dataset$寛解導入療法[i], 1, 1), substr(dataset$地固め療法群[i], 1, 1), sep = "-")
-        }
+      }
     }
 
 保存する際に行番号は付与せず(row.names = F),NAは空文字""に変換。
