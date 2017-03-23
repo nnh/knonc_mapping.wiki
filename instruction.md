@@ -28,18 +28,6 @@ setwdで作業フォルダを移動し、フォルダ内のファイル名一覧
 
     dm$USUBJID <- paste(kStudyId, dataset$検体ID, sep = "-")
 
-<strike>複雑な分岐はif文をforで行数分(nrow)ループ。</strike>
-
-    for (i in 1:nrow(dataset)) {
-      if (is.na(dataset$寛解導入療法[i])) {
-        dm$ARMCD[i] <- "SCRNFAIL"
-      } else if (is.na(dataset$地固め療法群[i])) {
-        dm$ARMCD[i] <- "INDFAIL"
-      } else {
-        dm$ARMCD[i] <- paste(substr(dataset$寛解導入療法[i], 1, 1), substr(dataset$地固め療法群[i], 1, 1), sep = "-")
-      }
-    }
-
 分岐はifelse文(三項演算子）を使って記載する。ExcelのIF文と同じです。
 
 三分岐
