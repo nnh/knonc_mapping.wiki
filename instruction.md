@@ -28,7 +28,7 @@ setwdで作業フォルダを移動し、フォルダ内のファイル名一覧
 
     dm$USUBJID <- paste(kStudyId, dataset$検体ID, sep = "-")
 
-3つ以上の分岐はif文をforで行数分(nrow)ループ。
+<strike>複雑な分岐はif文をforで行数分(nrow)ループ。</strike>
 
     for (i in 1:nrow(dataset)) {
       if (is.na(dataset$寛解導入療法[i])) {
@@ -40,7 +40,15 @@ setwdで作業フォルダを移動し、フォルダ内のファイル名一覧
       }
     }
 
-2分岐まではifelse文(三項演算子）を使って記載する。
+分岐はifelse文(三項演算子）を使って記載する。
+
+三分岐
+
+    dm$ARMCD <- ifelse(is.na(dataset$寛解導入療法), "SCRNFAIL",
+                ifelse(is.na(dataset$地固め療法群), "INDFAIL",
+                  paste(substr(dataset$寛解導入療法, 1, 1), substr(dataset$地固め療法群, 1, 1), sep = "-")))
+
+二分岐
 
     ce$CEDECOD <- ifelse(dataset$再発の有無 == "再発", "RELAPSE", NA)
 
