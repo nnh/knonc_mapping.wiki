@@ -40,6 +40,15 @@ setwdで作業フォルダを移動し、フォルダ内のファイル名一覧
 
     ce$CEDECOD <- ifelse(dataset$再発の有無 == "再発", "RELAPSE", NA)
 
+シーケンシャル番号
+
+xxSEQは症例ごとにシーケンシャル番号を作成する。先ず<-NAでカラムを作成しておかないとエラーになる。c(1:5)はc(1,2,3,4,5)を表す。uniqueは重複値を一つにしてまとめた配列を表す。
+
+    ce$CESEQ <- NA  # まずカラムを作成しておかないとエラーになる
+    for (i in unique(ce$USUBJID)) {
+      ce[ce$USUBJID == i, ]$CESEQ <- c(1:nrow(ce[ce$USUBJID == i, ]))
+    }
+
 保存する際に行番号は付与せず(row.names = F),NAは空文字""に変換。
 
     setwd("./output/SDTM")
